@@ -15,8 +15,8 @@ export default createConfig({
       chain: "mainnet",
       abi: erc20ABI,
       address: "0xdac17f958d2ee523a2206206994597c13d831ec7",
-      startBlock: 23480435,
-      endBlock:23481434, 
+      startBlock: 23483435,
+      endBlock:23484434, 
     },
   },
 });
