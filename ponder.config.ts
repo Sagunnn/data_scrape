@@ -6,15 +6,17 @@ export default createConfig({
     mainnet: {
       id: 1,
       rpc: process.env.PONDER_RPC_URL_1,
+      maxRequestsPerSecond:1,
+      
     },
   },
   contracts: {
     ERC20: {
       chain: "mainnet",
       abi: erc20ABI,
-      address: "0x32353A6C91143bfd6C7d363B546e62a9A2489A20",
-      startBlock: 13142655,
-      endBlock: 13150000,
+      address: "0xdac17f958d2ee523a2206206994597c13d831ec7",
+      startBlock: 23480435,
+      endBlock:23481434, 
     },
   },
 });

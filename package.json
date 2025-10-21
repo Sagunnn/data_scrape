@@ -12,9 +12,13 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "ponder": "^0.14.4",
     "drizzle-kit": "0.22.8",
     "hono": "^4.5.0",
+    "parquetjs": "^0.11.2",
+    "parquetjs-lite": "^0.8.7",
+    "ponder": "^0.14.4",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7",
     "viem": "^2.21.3"
   },
   "devDependencies": {

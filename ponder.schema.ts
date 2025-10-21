@@ -1,59 +1,31 @@
-import { index, onchainTable, primaryKey, relations } from "ponder";
+import { index, onchainTable } from "ponder";
 
-export const account = onchainTable("account", (t) => ({
-  address: t.hex().primaryKey(),
-  balance: t.bigint().notNull(),
-  isOwner: t.boolean().notNull(),
-}));
-
-export const accountRelations = relations(account, ({ many }) => ({
-  transferFromEvents: many(transferEvent, { relationName: "from_account" }),
-  transferToEvents: many(transferEvent, { relationName: "to_account" }),
-}));
-
-export const transferEvent = onchainTable(
-  "transfer_event",
+// --- TRANSACTION LOG Table: A single, comprehensive table for all on-chain event data ---
+export const transactionLog = onchainTable(
+  "transaction_log",
   (t) => ({
-    id: t.text().primaryKey(),
-    amount: t.bigint().notNull(),
-    timestamp: t.integer().notNull(),
-    from: t.hex().notNull(),
-    to: t.hex().notNull(),
+    // 1. Primary Key
+    id: t.text().primaryKey(), 
+
+    // 2. Addresses and Value (Event Data)
+    fromAddress: t.hex().notNull(), 
+    toAddress: t.hex().notNull(), 
+    value: t.bigint().notNull(), 
+    
+    // 3. Block and Transaction Metadata (from the Log)
+    blockNumber: t.bigint().notNull(), 
+    eventTimestamp: t.bigint().notNull(), 
+    transactionHash: t.hex().notNull(), 
+    logIndex: t.integer().notNull(), 
+
+    // 4. Asset Context
+    tokenAddress: t.hex().notNull(), 
+    type: t.text(), // FIX: Changed t.string() to t.text()
   }),
   (table) => ({
-    fromIdx: index("from_index").on(table.from),
+    // Indexes to speed up lookups by address or token
+    fromIdx: index("from_address_index").on(table.fromAddress),
+    toIdx: index("to_address_index").on(table.toAddress),
+    tokenAddressIdx: index("token_address_index").on(table.tokenAddress),
   }),
 );
-
-export const transferEventRelations = relations(transferEvent, ({ one }) => ({
-  fromAccount: one(account, {
-    relationName: "from_account",
-    fields: [transferEvent.from],
-    references: [account.address],
-  }),
-  toAccount: one(account, {
-    relationName: "to_account",
-    fields: [transferEvent.to],
-    references: [account.address],
-  }),
-}));
-
-export const allowance = onchainTable(
-  "allowance",
-  (t) => ({
-    owner: t.hex(),
-    spender: t.hex(),
-    amount: t.bigint().notNull(),
-  }),
-  (table) => ({
-    pk: primaryKey({ columns: [table.owner, table.spender] }),
-  }),
-);
-
-export const approvalEvent = onchainTable("approval_event", (t) => ({
-  id: t.text().primaryKey(),
-  amount: t.bigint().notNull(),
-  timestamp: t.integer().notNull(),
-  owner: t.hex().notNull(),
-  spender: t.hex().notNull(),
-}));
